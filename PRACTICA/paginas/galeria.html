@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SALA DE PRUEBAS | BLACK RAVEN</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/galeria.css">
+
+    <!-- JavaScript -->
+    <script src="../script.js" defer></script>
+
+    <link rel="stylesheet" href="../style/style.css">
+<link rel="stylesheet" href="../style/sala_pruebas.css">
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+    <header class="header" id="inicio">
+
+        <!-- MARCA -->
+        <div class="marca">
+            <img src="../imagenes/logo_blanco.png"alt="Logo de Black Raven"class="logo">
+            <span class="titulo">BLACK RAVEN<small>INVESTIGATIONS</small></span>
+        </div>
+
+        <!-- MENÚ -->
+        <nav class="menu" aria-label="Menú principal">
+            <a href="../index.html">INICIO</a>
+            <a href="casos.html">EXPEDIENTES</a>
+            <a href="juego.html">TU CASO</a>
+            <a href="galeria.html" class="activo">SALA DE PRUEBAS</a>
+            <a href="desaparecidos.html">DESAPARECIDOS</a>
+            <a href="contacto.html">LA AGENCIA</a>
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="sala-pruebas">
+
+    <p class="etiqueta-roja">ARCHIVO DE EVIDENCIAS</p>
+
+    <h1>Sala de <em>pruebas.</em></h1>
+
+    <p class="descripcion-pruebas">
+        Cada objeto cuenta una historia. Examina las
+        evidencias y descubre qué esconden.
+    </p>
+
+    <section class="pruebas-grid">
+
+        <article class="prueba">
+            <img src="../imagenes/prueba_1.webp"
+                alt="Reloj antiguo">
+
+            <p class="etiqueta-roja">PRUEBA 001</p>
+            <h2>El último minuto</h2>
+            <p>Un reloj detenido en el momento del crimen.</p>
+        </article>
+
+        <article class="prueba">
+            <img src="../imagenes/prueba_2.webp"
+                alt="Huellas dactilares">
+
+            <p class="etiqueta-roja">PRUEBA 002</p>
+            <h2>Huellas sin nombre</h2>
+            <p>Huellas que no coinciden con ningún sospechoso.</p>
+        </article>
+
+        <article class="prueba">
+            <img src="../imagenes/prueba_3.webp"
+                alt="Fotografía de un testigo">
+
+            <p class="etiqueta-roja">PRUEBA 003</p>
+            <h2>La última aparición</h2>
+            <p>La última fotografía antes de la desaparición.</p>
+        </article>
+
+        <article class="prueba">
+            <img src="../imagenes/prueba_4.webp"
+                alt="Evidencia número 4">
+
+            <p class="etiqueta-roja">PRUEBA 004</p>
+            <h2>La carta anónima</h2>
+            <p>Una advertencia de origen desconocido.</p>
+        </article>
+
+        <article class="prueba">
+            <img src="../imagenes/prueba_5.webp"
+                alt="Evidencia número 5">
+
+            <p class="etiqueta-roja">PRUEBA 005</p>
+            <h2>La llave olvidada</h2>
+            <p>Un objeto encontrado en la escena.</p>
+        </article>
+
+        <article class="prueba">
+            <img src="../imagenes/prueba_6.webp"
+                alt="Evidencia número 6">
+
+            <p class="etiqueta-roja">PRUEBA 006</p>
+            <h2>Archivo secreto</h2>
+            <p>Documentación recuperada durante la investigación.</p>
+        </article>
+
+    </section>
+
+    <!-- Ventana para ampliar las pruebas -->
+    <dialog id="visor">
+
+        <button id="cerrar" aria-label="Cerrar">×</button>
+
+        <img id="imagen-ampliada" alt="">
+
+        <h2 id="titulo-prueba"></h2>
+
+        <p id="descripcion-prueba"></p>
+
+    </dialog>
+
+</main>
+
+    <!-- Pooter -->
+    <footer class="footer">
+        <div>
+            <span class="footer-brand">✦ BLACK RAVEN</span>
+            <p>INVESTIGATIONS · EST. 1932</p>
+            <p>Todo secreto deja una huella.</p>
+        </div>
+
+        <nav>
+            <a href="../index.html">Inicio</a>
+            <a href="casos.html">Casos</a>
+            <a href="sala_pruebas.html">Sala de pruebas</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <p>© 2026 BLACK RAVEN</p>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const visor = document.getElementById("visor");
+const pruebas = document.querySelectorAll(".prueba");
+
+pruebas.forEach(prueba => {
+
+    const imagen = prueba.querySelector("img");
+
+    imagen.addEventListener("click", () => {
+
+        document.getElementById("imagen-ampliada").src = imagen.src;
+        document.getElementById("imagen-ampliada").alt = imagen.alt;
+
+        document.getElementById("titulo-prueba").textContent =
+            prueba.querySelector("h2").textContent;
+
+        document.getElementById("descripcion-prueba").textContent =
+            prueba.querySelector("p:last-child").textContent;
+
+        visor.showModal();
+    });
+
+});
+
+document.getElementById("cerrar").addEventListener("click", () => {
+    visor.close();
+});
+    </script>
+</body>
+
+</html>
